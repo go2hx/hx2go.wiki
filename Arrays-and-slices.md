@@ -10,7 +10,7 @@ Three types hold sequences:
 
 All of these are implicit:
 
-| From → To | Shares memory? |
+| From / To | Shares memory? |
 | --- | --- |
 | `GoArray<T, N>` to `Slice<T>` | **Yes.** Compiles to `a[:]`. |
 | `Slice<T>` to `Array<T>` | **No.** The elements are copied into a new array. |
