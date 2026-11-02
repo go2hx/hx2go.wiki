@@ -2,14 +2,14 @@
 
 ## Source maps
 
-Generated Go is annotated with `//line` directives that point back to your `.hx` files. These are on by default. Because the Go toolchain honours them, anything that reports a position will show the Haxe file and line instead of the generated Go:
+Generated Go is annotated with `//line` directives that point back to your `.hx` files. These are on by default. Anything that reports a position will show the Haxe file and line instead of the generated Go:
 
 - panics and stack traces
 - delve breakpoints and stepping
 - pprof profiles
 - `go vet` and compiler errors in the generated code
 
-Directives are emitted per statement. After each top-level declaration the position is reset to the Go file, so runtime and glue code that has no Haxe source still points at real Go lines.
+Runtime and glue code that has no Haxe source, points at it's own Go code.
 
 ```hxml
 -D go-no-sourcemap   # disable, everything reports Go positions
