@@ -17,7 +17,8 @@ haxelib git hx2go https://github.com/go2hx/hx2go
 ```hxml
 -L hx2go
 -main Main
---xml output/target.xml # required for RTTI, remove if not needed.
+# optional: --xml is needed if using haxe.rtti
+--xml output/target.xml
 --custom-target go=output
 --cmd go -C output/main run .
 ```
