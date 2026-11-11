@@ -192,7 +192,7 @@ All of this lives in `_std/sys/thread` and `_std/haxe/atomic`, written in Haxe o
 - **The process doesn't wait for threads.** Join explicitly with a `Lock`, a channel or a `WaitGroup`.
 
 # Race detection
-Go's race detector works with concurrent code written in Haxe! Given incorrect code like:
+Go's race detector works with concurrent code written in Haxe! Given incorrect code:
 ```haxe
 import sys.thread.Thread;
 import sys.thread.Lock;
@@ -218,13 +218,13 @@ function main() {
 }
 ```
 
-And running with:
+Run with:
 
 ```sh
 GOMAXPROCS=4 go -C output/testbed/main run -race .
 ```
 
-Will give you warnings like:
+Will output the following warnings:
 
 ```
 ==================
@@ -291,7 +291,7 @@ Goroutine 9 (running) created at:
 ==================
 ```
 
-Following the dump we can go back to line 11 in the Haxe file, which is: ``items.push(i)``, so we must guard that write.
+Following the dump we can go back to line 11 in the Haxe file, which is: ``items.push(i)``, in order to guard that write.
 
 If we add:
 ```haxe
@@ -305,4 +305,8 @@ items.push(i);
 mutex.release();
 ```
 
-And rerun it, we will not get any data race warnings, and the count will actually be 200000.
+And rerun it, we will not get any data race warnings, and the count will be the correct 200000.
+
+Keep in mind there is a large runtime penalty when running with ``-race-`` "memory usage may increase by 5-10x and execution time by 2-20x" ([source](https://go.dev/doc/articles/race_detector#Runtime_Overheads))
+
+For more documentation you can refer to the [Go docs](https://go.dev/doc/articles/race_detector).
