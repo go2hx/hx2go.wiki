@@ -307,6 +307,6 @@ mutex.release();
 
 And rerun it, we will not get any data race warnings, and the count will be the correct 200000.
 
-Keep in mind there is a large runtime penalty when running with ``-race-`` "memory usage may increase by 5-10x and execution time by 2-20x" ([source](https://go.dev/doc/articles/race_detector#Runtime_Overheads))
+Keep in mind there is a large runtime penalty when running with ``-race`` "memory usage may increase by 5-10x and execution time by 2-20x" ([source](https://go.dev/doc/articles/race_detector#Runtime_Overheads))
 
 For more documentation you can refer to the [Go docs](https://go.dev/doc/articles/race_detector).
