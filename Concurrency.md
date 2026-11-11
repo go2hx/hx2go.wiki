@@ -190,3 +190,119 @@ All of this lives in `_std/sys/thread` and `_std/haxe/atomic`, written in Haxe o
 - **Goroutine ID lookup isn't free.** Each call captures a stack header and parses it. `Tls` access, `Mutex.acquire`/`release` and `Thread.current()` all pay this cost. Avoid `Tls` and `sys.thread.Mutex` in hot loops, and prefer `go.sync.Mutex` or channels there.
 - **Goroutines from `Syntax.go` aren't registered threads.** Calling `Thread.current()` inside one returns a native thread (`isNative == true`) with no event loop. Call `disposeNative()` before the goroutine exits, or use `Thread.create` instead.
 - **The process doesn't wait for threads.** Join explicitly with a `Lock`, a channel or a `WaitGroup`.
+
+## Race detection
+Go's race detector works with concurrent code written in Haxe! Given incorrect code like:
+```haxe
+import sys.thread.Thread;
+import sys.thread.Lock;
+
+function main() {
+    var items: Array<Int> = [];
+    var done: Lock = new Lock();
+
+    for (_ in 0...2) {
+        Thread.create(() -> {
+            for (i in 0...100000) {
+                items.push(i); // both threads write here at once
+            }
+
+            done.release();
+        });
+    }
+
+    done.wait();
+    done.wait();
+
+    trace(items.length); // expected 200000
+}
+```
+
+And running with:
+
+```sh
+GOMAXPROCS=4 go -C output/testbed/main run -race .
+```
+
+Will give you warnings like:
+
+```
+==================
+WARNING: DATA RACE
+Write at 0x00c0001a40a8 by goroutine 8:
+  main.(*HxArrayImpl[go.shape.int32]).Grow()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/output/testbed/main/Array.go:103 +0x1d0
+  main.(*HxArrayImpl[go.shape.int32]).Set()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/output/testbed/main/Array.go:173 +0x80
+  main.(*HxArrayImpl[int32]).Set()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/output/testbed/main/Array.go:165 +0x40
+  main.Hx_Array_Push[go.shape.int32]()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/output/testbed/main/Array.go:336 +0x58
+  main.Hx_Field__main_main_fields__main.func1()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/testbed/Main.hx:11 +0x54
+  main.Hx_Field_sys_thread_thread_create.func1.2()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/_std/sys/thread/Thread.hx:223 +0xe8
+  main.Hx_Field_sys_thread_thread_create.func1()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/_std/sys/thread/Thread.hx:219 +0x1a0
+  main.(*Hx_Obj_sys_thread__threadimpl_nativethread).Hx_New.func1()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/_std/sys/thread/ThreadImpl.hx:42 +0x74
+
+Previous read at 0x00c0001a40a8 by goroutine 9:
+  main.(*HxArrayImpl[go.shape.int32]).Grow()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/output/testbed/main/Array.go:103 +0x1b0
+  main.(*HxArrayImpl[go.shape.int32]).Set()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/output/testbed/main/Array.go:173 +0x80
+  main.(*HxArrayImpl[int32]).Set()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/output/testbed/main/Array.go:165 +0x40
+  main.Hx_Array_Push[go.shape.int32]()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/output/testbed/main/Array.go:336 +0x58
+  main.Hx_Field__main_main_fields__main.func2()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/testbed/Main.hx:11 +0x54
+  main.Hx_Field_sys_thread_thread_create.func1.2()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/_std/sys/thread/Thread.hx:223 +0xe8
+  main.Hx_Field_sys_thread_thread_create.func1()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/_std/sys/thread/Thread.hx:219 +0x1a0
+  main.(*Hx_Obj_sys_thread__threadimpl_nativethread).Hx_New.func1()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/_std/sys/thread/ThreadImpl.hx:42 +0x74
+
+Goroutine 8 (running) created at:
+  main.(*Hx_Obj_sys_thread__threadimpl_nativethread).Hx_New()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/_std/sys/thread/ThreadImpl.hx:40 +0xbc
+  main.Hx_Obj_sys_thread__threadimpl_nativethread_CreateInstance()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/output/testbed/main/Hx_sys_thread_ThreadImpl.go:31 +0x94
+  main.Hx_Field_sys_thread_thread_create()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/_std/sys/thread/Thread.hx:213 +0x4e4
+  main.Hx_Field__main_main_fields__main()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/testbed/Main.hx:9 +0x154
+  main.main()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/output/testbed/main/Main.go:6 +0x24
+
+Goroutine 9 (running) created at:
+  main.(*Hx_Obj_sys_thread__threadimpl_nativethread).Hx_New()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/_std/sys/thread/ThreadImpl.hx:40 +0xbc
+  main.Hx_Obj_sys_thread__threadimpl_nativethread_CreateInstance()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/output/testbed/main/Hx_sys_thread_ThreadImpl.go:31 +0x94
+  main.Hx_Field_sys_thread_thread_create()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/_std/sys/thread/Thread.hx:213 +0x4e4
+  main.Hx_Field__main_main_fields__main()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/testbed/Main.hx:9 +0x200
+  main.main()
+      /Users/mikaib/IdeaProjects/hx2go-v2-poc/output/testbed/main/Main.go:6 +0x24
+==================
+```
+
+Following the dump we can go back to line 11 in the Haxe file, which is: ``items.push(i)``, so we must guard that write.
+
+If we add:
+```haxe
+var mutex: Mutex = new Mutex();
+```
+
+And then change the write to:
+```haxe
+mutex.acquire();
+items.push(i);
+mutex.release();
+```
+
+And rerun it, we will not get any data race warnings, and the count will actually be 200000.
