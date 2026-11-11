@@ -194,6 +194,27 @@ extern class Go {
 
 `Go.int(x)` compiles to `int(x)`.
 
+## Type switches
+Sometimes you want to use a go type switch, some libraries rely quite heavily on the usage of those. You can use ``go.Syntax.typeSwitch``. For example:
+
+```haxe
+Syntax.typeSwitch(value,
+   TypeSwitch.typeCase((v: go.Error) -> trace(v)),
+   TypeSwitch.defaultCase((v: Dynamic) -> {})
+);
+```
+
+This will produce a go type switch, something along the lines of:
+
+```go
+switch v := value.(type) {
+case error:
+   fmt.Println(v)
+default:
+   // empty body
+}
+```
+
 ## Struct tags
 
 Use `@:go.Tag` (or `@:tag`) on a field to emit a Go struct tag. This is useful with libraries like `encoding/json` or gorm. `@:go.VTableTag` puts the tag on the vtable field instead.
