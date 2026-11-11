@@ -191,7 +191,7 @@ All of this lives in `_std/sys/thread` and `_std/haxe/atomic`, written in Haxe o
 - **Goroutines from `Syntax.go` aren't registered threads.** Calling `Thread.current()` inside one returns a native thread (`isNative == true`) with no event loop. Call `disposeNative()` before the goroutine exits, or use `Thread.create` instead.
 - **The process doesn't wait for threads.** Join explicitly with a `Lock`, a channel or a `WaitGroup`.
 
-## Race detection
+# Race detection
 Go's race detector works with concurrent code written in Haxe! Given incorrect code like:
 ```haxe
 import sys.thread.Thread;
