@@ -44,7 +44,7 @@ The served folder is the one the program runs in. With the included `build.hxml`
  
 **Use it for:** web servers, internal tools, sharing files on a local network.
  
-<!-- screenshot: browser showing the file listing -->
+<img width="1920" height="1079" alt="image" src="https://github.com/user-attachments/assets/fa733391-33f4-4462-9793-318ce707a8ce" />
  
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/http_fileserver)
  
@@ -58,7 +58,7 @@ The program looks up who is visiting through Tailscale itself, so it needs no lo
  
 **Setup:** a Tailscale account. Follow the login link printed on the first run, then open `http://hx2go/` from a device on the same network.
  
-<!-- screenshot: browser showing the greeting -->
+<img width="711" height="731" alt="image" src="https://github.com/user-attachments/assets/737d9b66-3ec8-461f-8fa9-2b20b73dddc2" />
  
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/tsnet)
  
@@ -74,8 +74,8 @@ This is the largest example that uses Go libraries. It combines six Go packages 
  
 > **Warning:** this example does not verify host keys (`insecureIgnoreHostKey`). Replace that before connecting over a network you don't trust.
  
-<!-- screenshot: connected session with a command's output -->
- 
+<img width="1666" height="1146" alt="image" src="https://github.com/user-attachments/assets/0da01a97-17ab-4a3c-9ce5-51780cbdab77" />
+
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/ssh_client)
  
 # Databases
@@ -129,7 +129,7 @@ The Haxe `Model` class implements Bubble Tea's Go interface with `@:go.Export`, 
  
 **Use it for:** interactive terminal apps, setup wizards and installers.
  
-<!-- screenshot: terminal during the countdown -->
+<img width="910" height="147" alt="image" src="https://github.com/user-attachments/assets/6a8519dc-c41e-4444-911c-7cf21ed63113" />
  
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/bubbletea)
  
