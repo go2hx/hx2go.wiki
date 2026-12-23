@@ -2,16 +2,16 @@ hx2go output is a normal Go module, so it builds to WebAssembly with the standar
 
 # Building
 
-Set `GOOS=wasip1` and `GOARCH=wasm` when running `go build`:
+Set the target with `-D go-os` and `-D go-arch`:
 
 ```hxml
 -L hx2go
+-D go-os=wasip1
+-D go-arch=wasm
+-D go-build=output/plugin.wasm
 --main Client
 --custom-target go=output/client
---cmd GOOS=wasip1 GOARCH=wasm go -C output/client/main build -o ../../plugin.wasm .
 ```
-
-The `VAR=value cmd` prefix only works in a POSIX shell. On Windows, `--cmd` goes through `cmd.exe`, so set the variables some other way, for example from a small `haxe --run` script that calls `Sys.putEnv` and then `Sys.command('go', ...)`.
 
 The result is a WASI preview 1 module. It runs in any WASI runtime (wasmtime, wasmer, wazero, ...).
 
