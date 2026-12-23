@@ -41,9 +41,16 @@ This page lists what's supported, what's partial, and what's missing.
 | `Date` | ✅ | |
 | `Reflect`, `Type` | ✅ | |
 | `EReg` | ⚠️ | See below. |
+| `Sys` | ⚠️ | `Sys.command` only prints output once the command finishes, and not at all if it fails. `Sys.cpuTime` returns wall time. |
+| `sys.FileSystem`, `sys.io.File`, `FileInput`, `FileOutput` | ✅ | |
+| `sys.io.Process` | ✅ | |
+| `sys.net.Host`, `Socket` | ✅ | |
+| `sys.thread.*` | ✅ | See [[Concurrency]]. |
+| `sys.ssl`, `sys.db`, `sys.net.UdpSocket` | ❌ | No Go implementation yet. |
 | `haxe.EventLoop`, `haxe.Timer` | ✅ | The main loop runs after `main()` returns. |
 | `haxe.atomic.AtomicInt` | ✅ | |
 | `haxe.GcFinalizer` | ✅ | |
+| `haxe.Http` | ✅ | Uses Go's `net/http`. |
 
 ### EReg
 
@@ -54,10 +61,6 @@ This page lists what's supported, what's partial, and what's missing.
 - **Invalid patterns don't throw.** A pattern Go can't compile leaves the `EReg` unusable, so you only find out when you first match against it.
 
 Matching runs in linear time, so there's no catastrophic backtracking.
-
-## sys
-
-Pending https://github.com/go2hx/hx2go/pull/246
 
 ## Target-specific
 
