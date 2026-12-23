@@ -31,6 +31,7 @@ The first run also downloads the Go libraries and generates their externs, so it
 | [ollama](#ollama) | AI | Chat with a local language model | Ollama |
 | [bluetooth](#bluetooth) | Hardware | Bluetooth device scanner | TinyGo Bluetooth |
 | [simd](#simd) | Performance | SIMD benchmark | Go standard library |
+| [embed](https://github.com/go2hx/hx2go/tree/main/examples/embed) | Integration | Haxe package used from a Go program | Go standard library |
  
 For complete projects, see [Made with hx2go](#made-with-hx2go).
  
