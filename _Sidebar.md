@@ -8,6 +8,7 @@
 - [[Externs]]
 - [[Using Go Structs]]
 - [[Implementing Go Interfaces]]
+- [[Calling Haxe from Go]]
 - [[Arrays and slices]]
 - [[Concurrency]]
 - [[WASM]]
