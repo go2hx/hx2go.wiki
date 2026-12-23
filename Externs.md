@@ -22,7 +22,7 @@ function main() {
 }
 ```
 
-`-D go-lib` can be repeated, once per package. Import paths are mapped by replacing `.` and `/` in the module path, so `github.com/hajimehoshi/ebiten/v2` becomes `go.github_com.hajimehoshi.ebiten.v2`.
+`-D go-lib` can be repeated, once per package. Import paths are mapped by replacing `.` and `/` in the module path, so `github.com/hajimehoshi/ebiten/v2` becomes `go.github_com.hajimehoshi.ebiten.v2`. Externs are generated for the platform set by `-D go-os` and `-D go-arch`, or your own if unset. Set them for packages that only exist on one platform, such as `golang.org/x/sys/windows/registry`.
 
 The Go standard library is already shipped as externs under `go.*` (`go.Bufio`, `go.io.Reader`, `go.net.Http`, …). These are also the best reference for how a hand-written extern should look.
 
