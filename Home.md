@@ -8,7 +8,7 @@ hx2go plugs into Haxe 5 via `--custom-target`, no forked compiler. Haxe emits an
 
 ## Quick start
 
-Requirements: Haxe `5.0.0-preview.1+957b2c7` nightly or newer, Go 1.27 or newer.
+Requirements: see the [README](https://github.com/go2hx/hx2go#requirements) for the minimum Haxe and Go versions.
 
 ```sh
 haxelib git hx2go https://github.com/go2hx/hx2go
@@ -33,13 +33,7 @@ The first build bootstraps the compiler into `output/bootstrap/main` inside the 
 
 ## Building and cross-compiling
 
-| Define | Effect |
-| --- | --- |
-| `-D go-run` | Run the program after compiling |
-| `-D go-build` | Build an executable into `output/main` |
-| `-D go-build=path` | Build to `path`, relative to where you run `haxe`. Include `.exe` yourself on Windows |
-| `-D go-os=X` | Target OS (`GOOS`) |
-| `-D go-arch=X` | Target architecture (`GOARCH`) |
+See [[Defines]] for building executables, cross-compiling and all other compiler flags.
 
 ```hxml
 -D go-os=windows
