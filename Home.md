@@ -20,7 +20,7 @@ haxelib git hx2go https://github.com/go2hx/hx2go
 # optional: --xml is needed if using haxe.rtti
 --xml output/target.xml
 --custom-target go=output
---cmd go -C output/main run .
+-D go-run
 ```
 
 ```haxe
@@ -30,3 +30,21 @@ function main() {
 ```
 
 The first build bootstraps the compiler into `output/bootstrap/main` inside the hx2go install, so it takes longer. Later builds reuse that binary until the compiler source goes stale.
+
+## Building and cross-compiling
+
+| Define | Effect |
+| --- | --- |
+| `-D go-run` | Run the program after compiling |
+| `-D go-build` | Build an executable into `output/main` |
+| `-D go-build=path` | Build to `path`, relative to where you run `haxe`. Include `.exe` yourself on Windows |
+| `-D go-os=X` | Target OS (`GOOS`) |
+| `-D go-arch=X` | Target architecture (`GOARCH`) |
+
+```hxml
+-D go-os=windows
+-D go-arch=amd64
+-D go-build=bin/game.exe
+```
+
+`go-os` and `go-arch` also apply to `--cmd`. Run `go tool dist list` for all valid pairs. To pass program arguments or extra Go flags, use `--cmd go -C output/main ...`.
