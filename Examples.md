@@ -33,7 +33,7 @@ The first run also downloads the Go libraries and generates their externs, so it
 | [simd](#simd) | Performance | SIMD benchmark | Go standard library |
  
 For complete projects, see [Made with hx2go](#made-with-hx2go).
-
+ 
 # Infrastructure
  
 ## http_fileserver
@@ -44,7 +44,7 @@ The served folder is the one the program runs in. With the included `build.hxml`
  
 **Use it for:** web servers, internal tools, sharing files on a local network.
  
-<img width="1920" height="1079" alt="image" src="https://github.com/user-attachments/assets/fa733391-33f4-4462-9793-318ce707a8ce" />
+<img width="700" alt="File listing in the browser" src="https://github.com/user-attachments/assets/fa733391-33f4-4462-9793-318ce707a8ce" />
  
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/http_fileserver)
  
@@ -58,7 +58,7 @@ The program looks up who is visiting through Tailscale itself, so it needs no lo
  
 **Setup:** a Tailscale account. Follow the login link printed on the first run, then open `http://hx2go/` from a device on the same network.
  
-<img width="711" height="731" alt="image" src="https://github.com/user-attachments/assets/737d9b66-3ec8-461f-8fa9-2b20b73dddc2" />
+<img width="450" alt="tsnet example greeting a visitor" src="https://github.com/user-attachments/assets/737d9b66-3ec8-461f-8fa9-2b20b73dddc2" />
  
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/tsnet)
  
@@ -74,8 +74,8 @@ This is the largest example that uses Go libraries. It combines six Go packages 
  
 > **Warning:** this example does not verify host keys (`insecureIgnoreHostKey`). Replace that before connecting over a network you don't trust.
  
-<img width="1666" height="1146" alt="image" src="https://github.com/user-attachments/assets/0da01a97-17ab-4a3c-9ce5-51780cbdab77" />
-
+<img width="700" alt="SSH client window" src="https://github.com/user-attachments/assets/0da01a97-17ab-4a3c-9ce5-51780cbdab77" />
+ 
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/ssh_client)
  
 # Databases
@@ -129,7 +129,7 @@ The Haxe `Model` class implements Bubble Tea's Go interface with `@:go.Export`, 
  
 **Use it for:** interactive terminal apps, setup wizards and installers.
  
-<img width="910" height="147" alt="image" src="https://github.com/user-attachments/assets/6a8519dc-c41e-4444-911c-7cf21ed63113" />
+<img width="700" alt="Bubble Tea countdown in a terminal" src="https://github.com/user-attachments/assets/6a8519dc-c41e-4444-911c-7cf21ed63113" />
  
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/bubbletea)
  
@@ -143,7 +143,7 @@ Opens a GTK 4 window containing a label. It shows the basic structure of a GTK a
  
 **Setup:** a C compiler and the GTK 4 development packages.
  
-<img width="1956" height="708" alt="image" src="https://github.com/user-attachments/assets/bd71b1bd-b0c4-4c72-9030-fb53a80ab6ca" />
+<img width="700" alt="GTK 4 window with a label" src="https://github.com/user-attachments/assets/bd71b1bd-b0c4-4c72-9030-fb53a80ab6ca" />
  
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/gtk)
  
@@ -155,7 +155,7 @@ A Qt button that counts how often you click it. The click handler is a normal Ha
  
 **Setup:** a C++ compiler and the Qt development packages.
  
-<img width="346" height="551" alt="image" src="https://github.com/user-attachments/assets/3d004734-59c2-47b6-8a25-b0d0395a1e31" />
+<img width="300" alt="Qt button that counts clicks" src="https://github.com/user-attachments/assets/3d004734-59c2-47b6-8a25-b0d0395a1e31" />
  
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/miqt)
  
@@ -169,7 +169,7 @@ The same Haxe code is built twice: once as WebAssembly for the browser, and once
  
 **Use it for:** web apps where the client and server share code.
  
-<img width="334" height="218" alt="image" src="https://github.com/user-attachments/assets/16c258f1-5c1b-4736-bfb3-8daea46b143c" />
+<img width="300" alt="go-app greeting page" src="https://github.com/user-attachments/assets/16c258f1-5c1b-4736-bfb3-8daea46b143c" />
  
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/go-app)
  
@@ -195,7 +195,7 @@ Opens a window, draws "Hello, World!" and closes after about five seconds. The `
  
 **Setup:** a desktop session. Depending on your OS, also a C compiler and the graphics development packages.
  
-<img width="688" height="523" alt="image" src="https://github.com/user-attachments/assets/37e77437-e751-46bf-ae56-7d2e636e673c" />
+<img width="500" alt="Ebitengine window" src="https://github.com/user-attachments/assets/37e77437-e751-46bf-ae56-7d2e636e673c" />
  
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/ebiten)
  
@@ -209,7 +209,7 @@ raylib handles the window, drawing and audio, and go-dsp calculates the spectrum
  
 **Setup:** a desktop session. Depending on your OS, also a C compiler and the graphics and audio development packages.
  
-<img width="792" height="239" alt="image" src="https://github.com/user-attachments/assets/0bc075e7-f5f7-4047-b6ef-0287b33211cf" />
+<img width="700" alt="Audio spectrum bars" src="https://github.com/user-attachments/assets/0bc075e7-f5f7-4047-b6ef-0287b33211cf" />
  
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/audio-visualiser)
  
@@ -268,7 +268,7 @@ A terminal chat with a language model running on your own computer. The reply is
  
 **Setup:** [Ollama](https://ollama.com) has to be running. Download the model with `ollama pull gemma3:270m`.
  
-<img width="2922" height="506" alt="image" src="https://github.com/user-attachments/assets/34cef6eb-47a8-4636-b920-7539e440279a" />
+<img width="700" alt="Chat with a local model in a terminal" src="https://github.com/user-attachments/assets/34cef6eb-47a8-4636-b920-7539e440279a" />
  
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/ollama)
  
@@ -282,7 +282,7 @@ Scans for nearby Bluetooth devices for ten seconds. It prints the address, name 
  
 **Setup:** a Bluetooth adapter, and permission for your terminal to use it.
  
-<img width="846" height="267" alt="image" src="https://github.com/user-attachments/assets/25d84457-d8b1-4846-bc25-5d3b416d94e7" />
+<img width="700" alt="Bluetooth scan results in a terminal" src="https://github.com/user-attachments/assets/25d84457-d8b1-4846-bc25-5d3b416d94e7" />
  
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/bluetooth)
  
@@ -294,32 +294,33 @@ Adds up the same numbers with a normal loop and with SIMD instructions, then pri
  
 **Setup:** set the environment variable `GOEXPERIMENT=simd`. SIMD may be emulated on some platforms, such as Apple silicon, so the speedup varies.
  
-<img width="1005" height="91" alt="image" src="https://github.com/user-attachments/assets/27ab849c-a2bd-43de-a2ab-577225a9df51" />
+<img width="700" alt="SIMD benchmark timings" src="https://github.com/user-attachments/assets/27ab849c-a2bd-43de-a2ab-577225a9df51" />
  
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/simd)
-
+ 
 # Made with hx2go
-
+ 
 Complete projects outside this repository.
-
+ 
 ## Horse Clanker
-
+ 
 A short 3D jousting game that runs in the browser. You play a horse, steer your lance with the mouse and hold your own against other horses. PXshadow and MKI made it for the HaxeJam 2026 Summer Jam, using Ebitengine and Tetra3D.
-
+ 
 **Shows:** a complete 3D game in Haxe, running on Go game libraries and playable on the web.
-
-<img width="1493" height="989" alt="image" src="https://github.com/user-attachments/assets/fb938268-4870-4c86-9f54-69d74bbb495c" />
-
+ 
+<img width="700" alt="Horse Clanker gameplay" src="https://github.com/user-attachments/assets/fb938268-4870-4c86-9f54-69d74bbb495c" />
+ 
 [Play it on itch.io](https://pxshadow.itch.io/horse-clanker) (the source code is a download on the same page)
-
+ 
 ## mki.sh
-
+ 
 MKI's personal blog, with posts about programming. Built with net/http, gorm, goadmin and goldmark.
-
+ 
 **Shows:** hx2go used for a real, public website.
-
-<img width="1891" height="645" alt="image" src="https://github.com/user-attachments/assets/01b871d1-f945-4388-9fc7-dce2e064f30d" />
-<img width="1895" height="513" alt="image" src="https://github.com/user-attachments/assets/ea03a731-ec78-4c39-bc0d-d85090d30642" />
-
-
+ 
+<img width="700" alt="mki.sh screenshot 1" src="https://github.com/user-attachments/assets/01b871d1-f945-4388-9fc7-dce2e064f30d" />
+ 
+<img width="700" alt="mki.sh screenshot 2" src="https://github.com/user-attachments/assets/ea03a731-ec78-4c39-bc0d-d85090d30642" />
+ 
+ 
 [Visit mki.sh](https://mki.sh)
