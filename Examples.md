@@ -143,7 +143,7 @@ Opens a GTK 4 window containing a label. It shows the basic structure of a GTK a
  
 **Setup:** a C compiler and the GTK 4 development packages.
  
-<!-- screenshot: the window -->
+<img width="1956" height="708" alt="image" src="https://github.com/user-attachments/assets/bd71b1bd-b0c4-4c72-9030-fb53a80ab6ca" />
  
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/gtk)
  
@@ -308,16 +308,18 @@ A short 3D jousting game that runs in the browser. You play a horse, steer your 
 
 **Shows:** a complete 3D game in Haxe, running on Go game libraries and playable on the web.
 
-<!-- screenshot: a joust in progress -->
+<img width="1493" height="989" alt="image" src="https://github.com/user-attachments/assets/fb938268-4870-4c86-9f54-69d74bbb495c" />
 
 [Play it on itch.io](https://pxshadow.itch.io/horse-clanker) (the source code is a download on the same page)
 
 ## mki.sh
 
-MKI's personal blog, with posts about programming.
+MKI's personal blog, with posts about programming. Built with net/http, gorm, goadmin and goldmark.
 
 **Shows:** hx2go used for a real, public website.
 
-<!-- screenshot: the home page or a post -->
+<img width="1891" height="645" alt="image" src="https://github.com/user-attachments/assets/01b871d1-f945-4388-9fc7-dce2e064f30d" />
+<img width="1895" height="513" alt="image" src="https://github.com/user-attachments/assets/ea03a731-ec78-4c39-bc0d-d85090d30642" />
+
 
 [Visit mki.sh](https://mki.sh)
