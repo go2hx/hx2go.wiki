@@ -184,6 +184,8 @@ For the pass above, the only change in the code is:
 -	_hx_tmp_1 = (int32(utf8.RuneCountInString(s)) == 0)
 +	_hx_tmp_1 = (len(s) == 0)
 ```
+
+<img width="900" alt="Generated Go from the release and the dev version compared in a diff tool" src="https://github.com/user-attachments/assets/fc7e99d7-e8d8-45f4-b161-ff1dd47284a0" />
  
 This is a quick way to spot side effects, and the output is useful in a pull request. You don't need any extra flags, since `-D diff` already runs your uncommitted code. If `main` is ahead of the release, those changes show up too.
  
