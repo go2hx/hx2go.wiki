@@ -122,7 +122,9 @@ _hx_tmp_1 = (len(s) == 0)
  
 ## Why order matters
  
-For each function, every pass first matches against the original code. After that, the passes execute one by one, in the order of `createPasses()`.
+The order is set by the list in `createPasses()` in `source/hx2go/Context.hx`, where you just registered `RewriteStringEmpty` above `RewriteStringLength`.
+
+For each function, every pass first matches against the original code. After that, the passes execute one by one, from the top of that list to the bottom.
  
 This means `s.length` was already queued for `RewriteStringLength` before our pass replaced it. Without `desubmitNode`, that pass would still run on the removed expression and add an import nobody uses, which Go doesn't accept:
  
@@ -151,7 +153,13 @@ The opposite is `submitNode`. Call it when your pass creates code that other pas
  
 `testbed/Main.hx` is a scratch file. Running the testbed tells Git to ignore your changes to it, so you can't commit them by accident.
  
-**Use the right flags.** hx2go checks the Git commit to see whether the compiler or its cached output is out of date, so it doesn't notice changes you haven't committed. A plain `haxe Testbed.hxml` will quietly use the old compiler.
+**When the compiler is rebuilt.** hx2go normally runs the bootstrapped binary, which is only rebuilt when:
+
+- you pass `-D go-rebuild`
+- the repository is on a different Git commit than the one it was built from
+- the binary doesn't exist yet
+
+Editing the compiler's source is not enough. Until you commit, a plain `haxe Testbed.hxml` keeps using the old binary, without a warning. Use one of these instead:
  
 | Command | When |
 | --- | --- |
