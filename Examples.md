@@ -155,7 +155,7 @@ A Qt button that counts how often you click it. The click handler is a normal Ha
  
 **Setup:** a C++ compiler and the Qt development packages.
  
-<!-- screenshot: the button after a few clicks -->
+<img width="346" height="551" alt="image" src="https://github.com/user-attachments/assets/3d004734-59c2-47b6-8a25-b0d0395a1e31" />
  
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/miqt)
  
@@ -169,7 +169,7 @@ The same Haxe code is built twice: once as WebAssembly for the browser, and once
  
 **Use it for:** web apps where the client and server share code.
  
-<!-- screenshot: browser with a name filled in -->
+<img width="334" height="218" alt="image" src="https://github.com/user-attachments/assets/16c258f1-5c1b-4736-bfb3-8daea46b143c" />
  
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/go-app)
  
@@ -195,7 +195,7 @@ Opens a window, draws "Hello, World!" and closes after about five seconds. The `
  
 **Setup:** a desktop session. Depending on your OS, also a C compiler and the graphics development packages.
  
-<!-- screenshot: the window -->
+<img width="688" height="523" alt="image" src="https://github.com/user-attachments/assets/37e77437-e751-46bf-ae56-7d2e636e673c" />
  
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/ebiten)
  
@@ -209,7 +209,7 @@ raylib handles the window, drawing and audio, and go-dsp calculates the spectrum
  
 **Setup:** a desktop session. Depending on your OS, also a C compiler and the graphics and audio development packages.
  
-<!-- screenshot: the bars while music is playing -->
+<img width="792" height="239" alt="image" src="https://github.com/user-attachments/assets/0bc075e7-f5f7-4047-b6ef-0287b33211cf" />
  
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/audio-visualiser)
  
@@ -268,7 +268,7 @@ A terminal chat with a language model running on your own computer. The reply is
  
 **Setup:** [Ollama](https://ollama.com) has to be running. Download the model with `ollama pull gemma3:270m`.
  
-<!-- screenshot: terminal with a question and a reply -->
+<img width="2922" height="506" alt="image" src="https://github.com/user-attachments/assets/34cef6eb-47a8-4636-b920-7539e440279a" />
  
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/ollama)
  
@@ -282,7 +282,7 @@ Scans for nearby Bluetooth devices for ten seconds. It prints the address, name 
  
 **Setup:** a Bluetooth adapter, and permission for your terminal to use it.
  
-<!-- screenshot: terminal with a few devices -->
+<img width="846" height="267" alt="image" src="https://github.com/user-attachments/assets/25d84457-d8b1-4846-bc25-5d3b416d94e7" />
  
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/bluetooth)
  
@@ -294,7 +294,7 @@ Adds up the same numbers with a normal loop and with SIMD instructions, then pri
  
 **Setup:** set the environment variable `GOEXPERIMENT=simd`. SIMD may be emulated on some platforms, such as Apple silicon, so the speedup varies.
  
-<!-- screenshot: terminal with the timings -->
+<img width="1005" height="91" alt="image" src="https://github.com/user-attachments/assets/27ab849c-a2bd-43de-a2ab-577225a9df51" />
  
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/simd)
 
