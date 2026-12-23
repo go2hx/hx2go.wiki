@@ -28,10 +28,10 @@ The first run also downloads the Go libraries and generates their externs, so it
 | [go_lua](#go_lua) | Scripting | Embedded Lua | go-lua |
 | [hscript](#hscript) | Scripting | Embedded Haxe-like scripts | hscript (Haxe) |
 | [wasm](#wasm) | Plugins | WebAssembly plugin and host | wazero |
+| [embed](#embed) | Integration | Haxe package used from a Go program | Go standard library |
 | [ollama](#ollama) | AI | Chat with a local language model | Ollama |
 | [bluetooth](#bluetooth) | Hardware | Bluetooth device scanner | TinyGo Bluetooth |
 | [simd](#simd) | Performance | SIMD benchmark | Go standard library |
-| [embed](https://github.com/go2hx/hx2go/tree/main/examples/embed) | Integration | Haxe package used from a Go program | Go standard library |
  
 For complete projects, see [Made with hx2go](#made-with-hx2go).
  
@@ -259,6 +259,26 @@ See [[WASM]] for a full walkthrough.
  
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/wasm)
  
+# Integration
+
+## embed
+
+A Go program that imports a shopping cart written in Haxe. This is the reverse of the other examples: here `main.go` is in charge and calls the Haxe code.
+
+The Haxe class is compiled to a Go package with `-D go-package` and `-D go-no-entry`. Its methods get normal Go names through `@:go.Export`, and invalid input comes back as a regular Go `error`.
+
+```
+total: 117
+John pays 117
+error: Invalid quantity!
+```
+
+See [[Calling Haxe from Go]] for a full walkthrough.
+
+**Use it for:** adding Haxe to an existing Go project.
+
+[Source](https://github.com/go2hx/hx2go/tree/main/examples/embed)
+
 # AI
  
 ## ollama
