@@ -32,6 +32,8 @@ The first run also downloads the Go libraries and generates their externs, so it
 | [bluetooth](#bluetooth) | Hardware | Bluetooth device scanner | TinyGo Bluetooth |
 | [simd](#simd) | Performance | SIMD benchmark | Go standard library |
  
+For complete projects, see [Made with hx2go](#made-with-hx2go).
+
 # Infrastructure
  
 ## http_fileserver
@@ -295,3 +297,27 @@ Adds up the same numbers with a normal loop and with SIMD instructions, then pri
 <!-- screenshot: terminal with the timings -->
  
 [Source](https://github.com/go2hx/hx2go/tree/main/examples/simd)
+
+# Made with hx2go
+
+Complete projects outside this repository.
+
+## Horse Clanker
+
+A short 3D jousting game that runs in the browser. You play a horse, steer your lance with the mouse and hold your own against other horses. PXshadow and MKI made it for the HaxeJam 2026 Summer Jam, using Ebitengine and Tetra3D.
+
+**Shows:** a complete 3D game in Haxe, running on Go game libraries and playable on the web.
+
+<!-- screenshot: a joust in progress -->
+
+[Play it on itch.io](https://pxshadow.itch.io/horse-clanker) (the source code is a download on the same page)
+
+## mki.sh
+
+MKI's personal blog, with posts about programming.
+
+**Shows:** hx2go used for a real, public website.
+
+<!-- screenshot: the home page or a post -->
+
+[Visit mki.sh](https://mki.sh)
